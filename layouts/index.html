@@ -1,16 +1,45 @@
+
 {{ define "main" }}
 <section class="hero">
   <div class="hero-pattern" aria-hidden="true">
-    <svg viewBox="0 0 640 460" role="presentation">
-      <g fill="none" stroke="currentColor" stroke-width="1.2">
-        <path d="M92 112 238 72 368 148 520 90M92 112 160 270 310 224 368 148M160 270 258 386 430 330 520 90M310 224 430 330 520 90M238 72 310 224 258 386"/>
-        <path d="M92 112 310 224 520 90M160 270 368 148 430 330"/>
+    <svg viewBox="0 0 760 540" role="presentation">
+      <defs>
+        <linearGradient id="grasp-network" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="52%" stop-color="#e6cbd0"/>
+          <stop offset="100%" stop-color="#ffffff"/>
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="url(#grasp-network)" stroke-width="1.5">
+        <path d="M105 125 C190 55 255 75 330 155 S475 250 625 105"/>
+        <path d="M105 125 C145 230 205 285 310 280 S485 365 590 440"/>
+        <path d="M330 155 C300 230 310 280 390 350 S505 420 590 440"/>
+        <path d="M625 105 C555 200 500 260 390 350"/>
+        <path d="M185 420 C235 355 260 315 310 280 S450 190 535 205"/>
+        <path d="M185 420 C300 465 450 485 590 440"/>
+        <path d="M105 125 C245 180 400 190 535 205 S625 105 625 105"/>
+        <path d="M185 420 C220 265 260 170 330 155"/>
+        <path d="M535 205 C560 285 570 360 590 440"/>
       </g>
-      <g fill="currentColor">
-        <circle cx="92" cy="112" r="7"/><circle cx="238" cy="72" r="5"/><circle cx="368" cy="148" r="8"/><circle cx="520" cy="90" r="6"/><circle cx="160" cy="270" r="6"/><circle cx="310" cy="224" r="10"/><circle cx="430" cy="330" r="7"/><circle cx="258" cy="386" r="5"/>
+      <g fill="#ffffff">
+        <circle cx="105" cy="125" r="7"/>
+        <circle cx="330" cy="155" r="10"/>
+        <circle cx="625" cy="105" r="7"/>
+        <circle cx="310" cy="280" r="12"/>
+        <circle cx="535" cy="205" r="8"/>
+        <circle cx="390" cy="350" r="9"/>
+        <circle cx="185" cy="420" r="7"/>
+        <circle cx="590" cy="440" r="8"/>
+      </g>
+      <g fill="#d9aeb7">
+        <circle cx="245" cy="85" r="4"/>
+        <circle cx="455" cy="250" r="5"/>
+        <circle cx="470" cy="465" r="4"/>
+        <circle cx="205" cy="285" r="4"/>
       </g>
     </svg>
   </div>
+
   <div class="hero-content">
     <p class="eyebrow">Coordinated research project · Barcelona</p>
     <h1>Grammatical rivalry across <em>semantics</em> and <em>pragmatics</em>.</h1>
@@ -19,6 +48,7 @@
   </div>
   <div class="hero-index">01 <span>/</span> RESEARCH</div>
 </section>
+
 <section class="intro-section" id="research">
   <div class="section-kicker">The project</div>
   <div class="intro-copy">
@@ -26,22 +56,42 @@
     <p>GRASP — <em>Grammatical Rivalry Across Semantics and Pragmatics</em> — is a four-year coordinated research project funded by the Spanish State Research Agency (AEI). It brings together two complementary research teams at Universitat Pompeu Fabra and the University of Barcelona.</p>
   </div>
 </section>
+
 <section class="teams-section">
-  <div class="section-heading"><div class="section-kicker">Two complementary teams</div><p>One coordinated project, two connected research perspectives.</p></div>
+  <div class="section-heading">
+    <div class="section-kicker">Two complementary teams</div>
+    <p>One coordinated project, two connected research perspectives.</p>
+  </div>
   <div class="team-grid">
-    <a class="team-card" href="{{ "/grams/" | relURL }}">
-      <span class="team-label">UPF · Project coordination</span><h3>GRAMS</h3><h4>Grammatical Rivalry and Morphosemantics</h4><p>Research on grammatical rivalry and the contribution of morphological and semantic structure.</p><span class="card-arrow">Explore GRAMS ↗</span>
+    <a class="team-card team-card-grams" href="{{ "/grams/" | relURL }}">
+      <span class="team-label">UPF · Project coordination</span>
+      <h3>GRAMS</h3>
+      <h4>Grammatical Rivalry and Morphosemantics</h4>
+      <p>Research on grammatical rivalry and the contribution of morphological and semantic structure.</p>
+      <span class="card-arrow">Explore GRAMS ↗</span>
     </a>
-    <a class="team-card team-card-alt" href="{{ "/grads/" | relURL }}">
-      <span class="team-label">UB</span><h3>GRADS</h3><h4>Grammatical Rivalry: At-issueness and Discourse Structure</h4><p>Research on grammatical rivalry, at-issueness and the organisation of discourse.</p><span class="card-arrow">Explore GRADS ↗</span>
+    <a class="team-card team-card-grads" href="{{ "/grads/" | relURL }}">
+      <span class="team-label">UB</span>
+      <h3>GRADS</h3>
+      <h4>Grammatical Rivalry: At-issueness and Discourse Structure</h4>
+      <p>Research on grammatical rivalry, at-issueness and the organisation of discourse.</p>
+      <span class="card-arrow">Explore GRADS ↗</span>
     </a>
   </div>
 </section>
+
 <section class="latest-section">
-  <div class="section-heading"><div class="section-kicker">Latest updates</div><a class="text-link" href="{{ "/news/" | relURL }}">All news ↗</a></div>
+  <div class="section-heading">
+    <div class="section-kicker">Latest updates</div>
+    <a class="text-link" href="{{ "/news/" | relURL }}">All news ↗</a>
+  </div>
   <div class="latest-grid">
     {{ range first 2 (where site.RegularPages "Section" "news") }}
-      <article class="news-preview"><p class="meta">{{ .Date.Format "02 January 2006" }}{{ with .Params.category }} · {{ . }}{{ end }}</p><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ with .Params.summary }}<p>{{ . }}</p>{{ end }}</article>
+      <article class="news-preview">
+        <p class="meta">{{ .Date.Format "02 January 2006" }}{{ with .Params.category }} · {{ . }}{{ end }}</p>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+      </article>
     {{ else }}
       <p class="empty-note">Project news and announcements will appear here.</p>
     {{ end }}
