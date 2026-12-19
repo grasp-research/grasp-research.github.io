@@ -1,0 +1,32 @@
+baseURL: "https://grasp-research.github.io/"
+languageCode: "en"
+title: "GRASP — Grammatical Rivalry Across Semantics and Pragmatics"
+timeZone: "Europe/Madrid"
+defaultContentLanguage: en
+enableRobotsTXT: true
+enableGitInfo: true
+caches:
+  images:
+    dir: :cacheDir/images
+params:
+  description: "Grammatical Rivalry Across Semantics and Pragmatics"
+  projectName: "GRASP"
+  projectFullName: "Grammatical Rivalry Across Semantics and Pragmatics"
+  location: "Barcelona"
+  navigation:
+    - name: "GRAMS (UPF)"
+      url: "/grams/"
+    - name: "GRADS (UB)"
+      url: "/grads/"
+    - name: "Output"
+      url: "/output/"
+    - name: "Joint Activities"
+      url: "/joint-activities/"
+    - name: "News"
+      url: "/news/"
+    - name: "Contact"
+      url: "/contact/"
+markup:
+  goldmark:
+    renderer:
+      unsafe: true

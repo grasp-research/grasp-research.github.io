@@ -1,0 +1,102 @@
+media:
+  input: static/uploads
+  output: /uploads
+
+content:
+  - name: news
+    label: News
+    type: collection
+    path: content/news
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, category]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: date, type: date, required: true }
+      - name: category
+        type: select
+        options:
+          values: [News, Conference, Talk, Workshop, Announcement]
+      - { name: summary, type: text }
+      - { name: image, type: image }
+      - { name: draft, type: boolean, default: true }
+      - name: body
+        type: rich-text
+        options:
+          preserve: [hugo-shortcodes]
+
+  - name: publications
+    label: Publications
+    type: collection
+    path: content/publications
+    filename: "{primary}.md"
+    view:
+      fields: [title, authors, year]
+      default:
+        sort: year
+        order: desc
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: authors, type: string }
+      - { name: year, type: number }
+      - { name: venue, type: string }
+      - { name: doi, type: string }
+      - { name: url, type: string }
+      - { name: abstract, type: text }
+      - { name: draft, type: boolean, default: true }
+      - name: body
+        type: rich-text
+
+  - name: presentations
+    label: Talks and conference presentations
+    type: collection
+    path: content/presentations
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, event, project]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: authors, type: string }
+      - { name: date, type: date }
+      - { name: event, type: string }
+      - name: project
+        type: select
+        options:
+          values: [GRAMS, GRADS, Joint]
+      - { name: location, type: string }
+      - { name: slides, type: string }
+      - { name: abstract, type: text }
+      - { name: draft, type: boolean, default: true }
+      - name: body
+        type: rich-text
+
+  - name: workshops
+    label: Joint workshops
+    type: collection
+    path: content/workshops
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, status]
+      default:
+        sort: date
+        order: asc
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: date, type: date }
+      - { name: venue, type: string }
+      - name: status
+        type: select
+        options:
+          values: [Planned, Call for papers, Registration open, Completed]
+      - { name: call_url, type: string }
+      - { name: programme_url, type: string }
+      - { name: registration_url, type: string }
+      - { name: draft, type: boolean, default: true }
+      - name: body
+        type: rich-text

@@ -1,0 +1,8 @@
+{{ define "main" }}
+<section class="page-hero">
+  <p class="eyebrow">GRASP · {{ .Section | humanize }}</p>
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.subtitle }}<p class="page-intro">{{ . }}</p>{{ end }}
+</section>
+<article class="prose content-wrap">{{ .Content }}</article>
+{{ end }}
