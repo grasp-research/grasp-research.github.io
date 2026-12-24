@@ -1,79 +1,54 @@
 
-
 {{ define "main" }}
 
 <section class="hero">
-  <div class="hero-background" aria-hidden="true">
-    <img src="{{ "images/grasp-network-background.png" | relURL }}" alt="">
+  <div class="hero-background">
+    <img src="{{ "images/background.jpeg" | relURL }}" alt="">
   </div>
+
   <div class="hero-content">
-    <p class="hero-wordmark">GRASP</p>
+    <div class="hero-wordmark">GRASP</div>
     <h1>Grammatical Rivalry Across Semantics and Pragmatics</h1>
     <div class="hero-rule"></div>
-    <p class="hero-description">
-      A coordinated research project exploring the interplay between grammatical form, meaning and use.
-    </p>
-    <div class="hero-meta">
-      <span>2026–2030</span>
-      <span>Barcelona</span>
-    </div>
   </div>
 </section>
 
-<section class="research-overview" id="research">
-  <article class="overview-column">
-    <p class="section-kicker">The project</p>
+<section class="research-overview" id="project">
+  <div class="overview-column">
     <h2>About the Project</h2>
-    <p>
-      GRASP — Grammatical Rivalry Across Semantics and Pragmatics — is a coordinated research project investigating how grammatical alternatives interact with meaning, information structure and discourse.
-    </p>
-    <a class="overview-link" href="#teams">Learn more <span aria-hidden="true">↗</span></a>
-  </article>
+    <a href="#research-teams" class="text-link">Research teams</a>
+  </div>
 
-  <article class="overview-column" id="teams">
-    <p class="section-kicker">UPF · Project coordination</p>
+  <div class="overview-column" id="research-teams">
     <h2>GRAMS</h2>
     <h3>Grammatical Rivalry and Morphosemantics</h3>
-    <p>
-      Exploring grammatical rivalry through the interaction of morphological and semantic structure.
-    </p>
-    <a class="overview-link" href="{{ "/grams/" | relURL }}">Discover GRAMS <span aria-hidden="true">↗</span></a>
-  </article>
+    <p>Universitat Pompeu Fabra (UPF)</p>
+    <a href="{{ "grams/" | relURL }}" class="text-link">Explore GRAMS</a>
+  </div>
 
-  <article class="overview-column">
-    <p class="section-kicker">University of Barcelona</p>
+  <div class="overview-column">
     <h2>GRADS</h2>
     <h3>Grammatical Rivalry: At-issueness and Discourse Structure</h3>
-    <p>
-      Investigating grammatical rivalry, at-issueness and the organisation of discourse.
-    </p>
-    <a class="overview-link" href="{{ "/grads/" | relURL }}">Discover GRADS <span aria-hidden="true">↗</span></a>
-  </article>
+    <p>Universitat de Barcelona (UB)</p>
+    <a href="{{ "grads/" | relURL }}" class="text-link">Explore GRADS</a>
+  </div>
 </section>
 
-<section class="quick-links" aria-label="Explore the project">
-  <a class="quick-card" href="{{ "/output/" | relURL }}">
-    <span class="quick-icon" aria-hidden="true">↗</span>
-    <span class="quick-title">Latest Outputs</span>
-    <span class="quick-description">Publications and conference presentations</span>
+<section class="quick-links">
+  <a href="{{ "publications/" | relURL }}" class="quick-card">
+    <h2>Latest Outputs</h2>
   </a>
 
-  <a class="quick-card" href="{{ "/joint-activities/" | relURL }}">
-    <span class="quick-icon" aria-hidden="true">◇</span>
-    <span class="quick-title">Joint Activities</span>
-    <span class="quick-description">Workshops and collaborative events</span>
+  <a href="{{ "workshops/" | relURL }}" class="quick-card">
+    <h2>Joint Activities</h2>
   </a>
 
-  <a class="quick-card" href="{{ "/news/" | relURL }}">
-    <span class="quick-icon" aria-hidden="true">✳</span>
-    <span class="quick-title">News</span>
-    <span class="quick-description">Updates from the GRASP project</span>
+  <a href="{{ "news/" | relURL }}" class="quick-card">
+    <h2>News</h2>
   </a>
 
-  <a class="quick-card" href="{{ "/contact/" | relURL }}">
-    <span class="quick-icon" aria-hidden="true">✉</span>
-    <span class="quick-title">Contact</span>
-    <span class="quick-description">Get in touch with the research teams</span>
+  <a href="{{ "contact/" | relURL }}" class="quick-card">
+    <h2>Contact</h2>
   </a>
 </section>
 
