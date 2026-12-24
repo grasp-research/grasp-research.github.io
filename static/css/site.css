@@ -650,3 +650,82 @@ a {
 .research-overview .overview-column:nth-child(3) .text-link {
   border-bottom: none;
 }
+
+
+/* INTERNAL CONTENT PAGES */
+
+.page-hero {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 64px 40px 32px;
+}
+
+.page-hero .eyebrow {
+  color: var(--burgundy);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.page-hero h1 {
+  color: var(--navy);
+  margin: 0 0 12px;
+}
+
+.page-intro {
+  color: var(--ink);
+  font-size: 1.15rem;
+  max-width: 800px;
+  line-height: 1.6;
+}
+
+.content-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 40px 80px;
+}
+
+.prose {
+  color: var(--ink);
+  line-height: 1.75;
+}
+
+.prose h2 {
+  color: var(--navy);
+  margin-top: 44px;
+  margin-bottom: 18px;
+  font-size: 1.55rem;
+}
+
+.prose h3 {
+  color: var(--navy);
+  margin-top: 30px;
+  margin-bottom: 12px;
+  font-size: 1.15rem;
+}
+
+.prose p,
+.prose li {
+  line-height: 1.75;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 24px;
+}
+
+.prose li {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 700px) {
+  .page-hero {
+    padding: 42px 22px 24px;
+  }
+
+  .content-wrap {
+    padding: 12px 22px 56px;
+  }
+}
