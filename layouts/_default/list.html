@@ -1,19 +1,13 @@
+
 {{ define "main" }}
 <section class="page-hero">
-  <p class="eyebrow">GRASP · Research project</p>
+  <p class="eyebrow">GRASP · {{ .Section | humanize }}</p>
   <h1>{{ .Title }}</h1>
-  {{ with .Content }}<div class="page-intro">{{ . }}</div>{{ end }}
+  {{ with .Params.subtitle }}<p class="page-intro">{{ . }}</p>{{ end }}
+  {{ with .Params.reference }}<p class="project-reference">{{ . }}</p>{{ end }}
 </section>
-<section class="listing content-wrap">
-  {{ range .Pages.ByDate.Reverse }}
-    <article class="listing-item">
-      <p class="meta">{{ with .Date }}{{ .Format "02 January 2006" }}{{ end }}{{ with .Params.category }} · {{ . }}{{ end }}</p>
-      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-      {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
-      {{ with .Params.authors }}<p class="meta">{{ . }}</p>{{ end }}
-    </article>
-  {{ else }}
-    <p class="empty-note">Items will be added here as project activities and outputs become available.</p>
-  {{ end }}
-</section>
+
+<article class="prose content-wrap">
+  {{ .Content }}
+</article>
 {{ end }}
