@@ -441,3 +441,93 @@ a {
     gap: 22px;
   }
 }
+
+/* GRASP COLOUR IDENTITY: UPF / UB */
+
+/* GRAMS — UPF navy */
+.overview-column:nth-child(2) h2 {
+  color: var(--navy);
+}
+
+.overview-column:nth-child(2) a,
+.overview-column:nth-child(2) .text-link,
+.overview-column:nth-child(2) .overview-link {
+  color: var(--navy);
+}
+
+.overview-column:nth-child(2) a:hover {
+  color: var(--burgundy);
+}
+
+/* GRADS — UB burgundy */
+.overview-column:nth-child(3) h2 {
+  color: var(--burgundy);
+}
+
+.overview-column:nth-child(3) a,
+.overview-column:nth-child(3) .text-link,
+.overview-column:nth-child(3) .overview-link {
+  color: var(--burgundy);
+}
+
+.overview-column:nth-child(3) a:hover {
+  color: var(--navy);
+}
+
+/* Shared project identity */
+.hero-rule {
+  background: var(--burgundy);
+}
+
+.brand-mark {
+  color: var(--navy);
+}
+
+/* Quick links — balanced institutional accents */
+.quick-card:nth-child(odd) {
+  border-top: 3px solid var(--navy);
+}
+
+.quick-card:nth-child(even) {
+  border-top: 3px solid var(--burgundy);
+}
+
+.quick-card:nth-child(odd) .quick-icon {
+  color: var(--navy);
+}
+
+.quick-card:nth-child(even) .quick-icon {
+  color: var(--burgundy);
+}
+
+.quick-card:hover {
+  border-color: var(--line);
+}
+
+.quick-card:nth-child(odd):hover {
+  border-top-color: var(--navy);
+}
+
+.quick-card:nth-child(even):hover {
+  border-top-color: var(--burgundy);
+}
+
+/* Navigation */
+.main-nav a:hover,
+.main-nav a.active {
+  color: var(--burgundy);
+}
+
+/* Links and visual details */
+.text-link {
+  font-weight: 600;
+  transition: color .2s ease;
+}
+
+.overview-column:first-child .text-link {
+  color: var(--navy);
+}
+
+.overview-column:first-child .text-link:hover {
+  color: var(--burgundy);
+}
