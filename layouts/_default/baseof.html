@@ -34,24 +34,16 @@
     {{ block "main" . }}{{ end }}
   </main>
 
+  
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="footer-brand">
-        <strong>GRASP</strong>
-        <p>Grammatical Rivalry Across Semantics and Pragmatics</p>
-        <p>Barcelona</p>
-      </div>
-
-      <div class="footer-coordination">
-        <p>A coordinated research project</p>
-        <p>Coordinated by Universitat Pompeu Fabra</p>
-      </div>
-
-      <div class="footer-funding">
-        <p>Funding and institutional acknowledgements</p>
-        <span>Official logos and acknowledgement text will be added after verification.</span>
+      <div class="footer-logos">
+        <img src="{{ "images/UPF_logo.png" | relURL }}" alt="Universitat Pompeu Fabra">
+        <img src="{{ "images/UB_logo.png" | relURL }}" alt="Universitat de Barcelona">
+        <img src="{{ "images/MICIU+AEI.png" | relURL }}" alt="Ministerio de Ciencia, Innovación y Universidades and Agencia Estatal de Investigación">
       </div>
     </div>
   </footer>
+
 </body>
 </html>
