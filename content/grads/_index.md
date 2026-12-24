@@ -21,7 +21,7 @@ By combining backward-looking and forward-looking perspectives on at-issueness, 
 
 ### Principal Investigator
 
-- **Elena Castroviejo** — Universitat de Barcelona (UB)
+- Elena Castroviejo — Universitat de Barcelona (UB)
 
 ### Research team members
 
