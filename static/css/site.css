@@ -729,3 +729,14 @@ a {
     padding: 12px 22px 56px;
   }
 }
+
+
+/* PROJECT REFERENCE */
+
+.project-reference {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
