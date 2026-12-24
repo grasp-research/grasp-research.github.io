@@ -21,7 +21,7 @@ The project has two main objectives:
 
 ### Principal Investigator
 
-- **Louise McNally** — Universitat Pompeu Fabra (UPF)
+- Louise McNally — Universitat Pompeu Fabra (UPF)
 
 ### Research team members
 
@@ -29,7 +29,7 @@ The project has two main objectives:
 - Nathan Malik — Universitat Pompeu Fabra (UPF)
 - Rafael Gutiérrez — Universitat Pompeu Fabra (UPF)
 - Ivan Lacic — Universitat Pompeu Fabra (UPF)
-- Zi Huang — University of Graz
+- Zi Huang — Karl-Franzens-Universität Graz
 - Olivier Bonami — Université Paris Cité
-- Denis Paperno — Utrecht University
+- Denis Paperno — Universiteit Utrecht 
 - Katrin Erk — University of Massachusetts Amherst
