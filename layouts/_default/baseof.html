@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -9,12 +10,18 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="{{ "/" | relURL }}" aria-label="GRASP home">
-        <span class="brand-mark" aria-hidden="true">G<span>R</span></span>
-        <span class="brand-copy"><strong>GRASP</strong><small>Grammatical Rivalry Across<br>Semantics and Pragmatics</small></span>
+        <span class="brand-mark">GRASP</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-name">
+          Grammatical Rivalry Across<br>
+          Semantics and Pragmatics
+        </span>
       </a>
+
       <nav class="main-nav" aria-label="Main navigation">
         {{ range .Site.Params.navigation }}
           <a href="{{ .url | relURL }}">{{ .name }}</a>
@@ -22,14 +29,28 @@
       </nav>
     </div>
   </header>
+
   <main id="main">
     {{ block "main" . }}{{ end }}
   </main>
+
   <footer class="site-footer">
     <div class="footer-inner">
-      <div><strong>GRASP</strong><p>Grammatical Rivalry Across Semantics and Pragmatics</p><p>Barcelona</p></div>
-      <div class="footer-note">A coordinated research project<br>Coordinated by Universitat Pompeu Fabra</div>
-      <div class="institutional-note">Institutional and funding acknowledgements<br><span>Official logos and acknowledgement text to be added after verification.</span></div>
+      <div class="footer-brand">
+        <strong>GRASP</strong>
+        <p>Grammatical Rivalry Across Semantics and Pragmatics</p>
+        <p>Barcelona</p>
+      </div>
+
+      <div class="footer-coordination">
+        <p>A coordinated research project</p>
+        <p>Coordinated by Universitat Pompeu Fabra</p>
+      </div>
+
+      <div class="footer-funding">
+        <p>Funding and institutional acknowledgements</p>
+        <span>Official logos and acknowledgement text will be added after verification.</span>
+      </div>
     </div>
   </footer>
 </body>
