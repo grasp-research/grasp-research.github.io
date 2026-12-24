@@ -1,17 +1,34 @@
 
-
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+/* =========================================================
+   1. DESIGN TOKENS
+   ========================================================= */
 
 :root {
   --navy: #263f61;
+  --grams-blue: #344f70;
   --burgundy: #873d4d;
+
   --ink: #263443;
   --muted: #687581;
+
   --paper: #f7f6f2;
   --pale-blue: #f0f3f6;
   --line: #deded8;
   --white: #ffffff;
+
+  --font-sans: 'DM Sans', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+
+  --content-width: 1120px;
+  --site-width: 1440px;
 }
+
+
+/* =========================================================
+   2. GLOBAL STYLES
+   ========================================================= */
 
 * {
   box-sizing: border-box;
@@ -25,7 +42,7 @@ body {
   margin: 0;
   background: var(--white);
   color: var(--ink);
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.7;
 }
@@ -33,6 +50,11 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+.text-link {
+  font-weight: 600;
+  transition: color .2s ease;
 }
 
 .skip-link {
@@ -44,11 +66,14 @@ a {
   left: 1rem;
   top: 1rem;
   z-index: 100;
-  background: white;
+  background: var(--white);
   padding: 1rem;
 }
 
-/* HEADER */
+
+/* =========================================================
+   3. HEADER AND NAVIGATION
+   ========================================================= */
 
 .site-header {
   background: var(--white);
@@ -56,7 +81,7 @@ a {
 }
 
 .header-inner {
-  max-width: 1440px;
+  max-width: var(--site-width);
   min-height: 112px;
   margin: 0 auto;
   padding: 22px 5%;
@@ -75,21 +100,21 @@ a {
 
 .brand-mark {
   color: var(--navy);
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: 39px;
   font-weight: 600;
   letter-spacing: -2px;
 }
 
 .brand-divider {
-  height: 48px;
   width: 1px;
+  height: 48px;
   background: var(--line);
 }
 
 .brand-name {
   color: var(--ink);
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: 15px;
   line-height: 1.45;
 }
@@ -103,17 +128,24 @@ a {
 }
 
 .main-nav a {
-  color: #414c57;
+  color: var(--navy);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   transition: color .2s ease;
 }
 
-.main-nav a:hover {
+.main-nav a:hover,
+.main-nav a.active {
   color: var(--burgundy);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
-/* HERO */
+
+/* =========================================================
+   4. HOMEPAGE HERO
+   ========================================================= */
 
 .hero {
   position: relative;
@@ -152,7 +184,7 @@ a {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 1440px;
+  max-width: var(--site-width);
   margin: 0 auto;
   padding: 45px 7%;
 }
@@ -160,7 +192,7 @@ a {
 .hero-wordmark {
   margin: 0 0 2px;
   color: var(--navy);
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(52px, 7vw, 82px);
   font-weight: 600;
   letter-spacing: -4px;
@@ -171,7 +203,7 @@ a {
   max-width: 720px;
   margin: 0;
   color: var(--navy);
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: clamp(20px, 2.4vw, 28px);
   font-weight: 400;
   line-height: 1.35;
@@ -202,10 +234,13 @@ a {
   text-transform: uppercase;
 }
 
-/* THREE-COLUMN OVERVIEW */
+
+/* =========================================================
+   5. HOMEPAGE RESEARCH OVERVIEW
+   ========================================================= */
 
 .research-overview {
-  max-width: 1440px;
+  max-width: var(--site-width);
   margin: 0 auto;
   padding: 66px 6% 72px;
   display: grid;
@@ -238,7 +273,7 @@ a {
 .overview-column h2 {
   margin: 0 0 14px;
   color: var(--navy);
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: 28px;
   font-weight: 500;
   line-height: 1.2;
@@ -247,7 +282,7 @@ a {
 .overview-column h3 {
   margin: -5px 0 14px;
   color: var(--ink);
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-serif);
   font-size: 16px;
   font-weight: 500;
   line-height: 1.45;
@@ -268,15 +303,77 @@ a {
 }
 
 .overview-link span {
-  color: var(--burgundy);
   margin-left: 5px;
+  color: var(--burgundy);
 }
 
 .overview-link:hover {
   color: var(--burgundy);
 }
 
-/* QUICK LINKS */
+.overview-column:first-child .text-link {
+  color: var(--navy);
+}
+
+.overview-column:first-child .text-link:hover {
+  color: var(--burgundy);
+}
+
+
+/* GRAMS — slate blue */
+
+.research-overview .overview-column:nth-child(2) {
+  padding: 24px 28px;
+  background: var(--pale-blue);
+  border: 0;
+  border-top: 3px solid var(--grams-blue);
+}
+
+.research-overview .overview-column:nth-child(2) h2,
+.research-overview .overview-column:nth-child(2) h3 {
+  color: var(--grams-blue);
+}
+
+.research-overview .overview-column:nth-child(2) p,
+.research-overview .overview-column:nth-child(2) a {
+  color: var(--navy);
+}
+
+.research-overview .overview-column:nth-child(2) a:hover {
+  color: var(--burgundy);
+}
+
+
+/* GRADS — burgundy */
+
+.research-overview .overview-column:nth-child(3) {
+  padding: 24px 28px;
+  background: var(--paper);
+  border: 0;
+  border-top: 3px solid var(--burgundy);
+}
+
+.research-overview .overview-column:nth-child(3) h2 {
+  color: var(--burgundy);
+}
+
+.research-overview .overview-column:nth-child(3) h3,
+.research-overview .overview-column:nth-child(3) p {
+  color: var(--ink);
+}
+
+.research-overview .overview-column:nth-child(3) a {
+  color: var(--burgundy);
+}
+
+.research-overview .overview-column:nth-child(3) a:hover {
+  color: var(--navy);
+}
+
+
+/* =========================================================
+   6. HOMEPAGE QUICK LINKS
+   ========================================================= */
 
 .quick-links {
   padding: 35px 6%;
@@ -293,197 +390,12 @@ a {
   flex-direction: column;
   align-items: flex-start;
   border: 1px solid #e4e8ec;
-  background: rgba(255,255,255,.55);
-  transition: background .2s ease, transform .2s ease;
+  background: rgba(255, 255, 255, .55);
+  transition:
+    background .2s ease,
+    transform .2s ease;
 }
 
-.quick-card:hover {
-  background: var(--white);
-  transform: translateY(-3px);
-}
-
-.quick-icon {
-  margin-bottom: 10px;
-  color: var(--burgundy);
-  font-size: 23px;
-}
-
-.quick-title {
-  color: var(--navy);
-  font-family: 'Playfair Display', serif;
-  font-size: 18px;
-}
-
-.quick-description {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-/* FOOTER */
-
-.site-footer {
-  background: var(--white);
-  border-top: 1px solid var(--line);
-}
-
-.footer-inner {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 38px 6%;
-  display: grid;
-  grid-template-columns: 1.2fr 1fr 1.2fr;
-  gap: 35px;
-}
-
-.footer-inner strong {
-  color: var(--navy);
-  font-family: 'Playfair Display', serif;
-  font-size: 25px;
-}
-
-.footer-inner p {
-  margin: 5px 0;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.footer-funding span {
-  color: #8a9299;
-  font-size: 11px;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 1050px) {
-  .header-inner {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .main-nav {
-    justify-content: flex-start;
-  }
-
-  .overview-column {
-    padding: 0 22px;
-  }
-
-  .quick-links {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 700px) {
-  .header-inner {
-    padding: 20px 6%;
-  }
-
-  .brand-mark {
-    font-size: 32px;
-  }
-
-  .brand-name {
-    font-size: 12px;
-  }
-
-  .main-nav {
-    gap: 12px 18px;
-  }
-
-  .main-nav a {
-    font-size: 11px;
-  }
-
-  .hero {
-    min-height: 390px;
-  }
-
-  .hero-content {
-    padding: 40px 7%;
-  }
-
-  .hero-background::after {
-    background: rgba(247, 248, 248, .82);
-  }
-
-  .research-overview {
-    padding: 42px 7%;
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
-  .overview-column,
-  .overview-column:first-child,
-  .overview-column:last-child {
-    padding: 0 0 28px;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .overview-column:last-child {
-    border-bottom: 0;
-  }
-
-  .quick-links {
-    padding: 25px 6%;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .quick-card {
-    padding: 17px;
-  }
-
-  .footer-inner {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-}
-
-/* GRASP COLOUR IDENTITY: UPF / UB */
-
-/* GRAMS — UPF navy */
-.overview-column:nth-child(2) h2 {
-  color: var(--navy);
-}
-
-.overview-column:nth-child(2) a,
-.overview-column:nth-child(2) .text-link,
-.overview-column:nth-child(2) .overview-link {
-  color: var(--navy);
-}
-
-.overview-column:nth-child(2) a:hover {
-  color: var(--burgundy);
-}
-
-/* GRADS — UB burgundy */
-.overview-column:nth-child(3) h2 {
-  color: var(--burgundy);
-}
-
-.overview-column:nth-child(3) a,
-.overview-column:nth-child(3) .text-link,
-.overview-column:nth-child(3) .overview-link {
-  color: var(--burgundy);
-}
-
-.overview-column:nth-child(3) a:hover {
-  color: var(--navy);
-}
-
-/* Shared project identity */
-.hero-rule {
-  background: var(--burgundy);
-}
-
-.brand-mark {
-  color: var(--navy);
-}
-
-/* Quick links — balanced institutional accents */
 .quick-card:nth-child(odd) {
   border-top: 3px solid var(--navy);
 }
@@ -501,188 +413,71 @@ a {
 }
 
 .quick-card:hover {
-  border-color: var(--line);
+  background: var(--white);
+  transform: translateY(-3px);
 }
 
-.quick-card:nth-child(odd):hover {
-  border-top-color: var(--navy);
+.quick-icon {
+  margin-bottom: 10px;
+  font-size: 23px;
 }
 
-.quick-card:nth-child(even):hover {
-  border-top-color: var(--burgundy);
-}
-
-/* Navigation */
-.main-nav a:hover,
-.main-nav a.active {
-  color: var(--burgundy);
-}
-
-/* Links and visual details */
-.text-link {
-  font-weight: 600;
-  transition: color .2s ease;
-}
-
-.overview-column:first-child .text-link {
+.quick-title {
   color: var(--navy);
+  font-family: var(--font-serif);
+  font-size: 18px;
 }
 
-.overview-column:first-child .text-link:hover {
-  color: var(--burgundy);
-}
-
-/* NAVIGATION — stronger institutional colour identity */
-
-.main-nav a {
-  color: var(--navy);
-  font-weight: 600;
-  transition: color .2s ease;
-}
-
-.main-nav a:nth-child(even) {
-  color: var(--burgundy);
-}
-
-.main-nav a:hover {
-  color: var(--burgundy);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
-}
-
-/* Active page */
-.main-nav a.active {
-  color: var(--burgundy);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
+.quick-description {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
 }
 
 
-
-
-/* INSTITUTIONAL LOGOS FOOTER */
-.site-footer {
-  background: #ffffff;
-  border-top: 1px solid #deded8;
-}
-
-.footer-inner {
-  display: block;
-  width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 42px 6%;
-}
-
-.footer-logos {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 75px;
-  width: 100%;
-}
-
-.footer-logos img {
-  display: block;
-  flex: 0 1 auto;
-  width: auto;
-  height: 65px;
-  max-width: 210px;
-  object-fit: contain;
-}
-
-@media (max-width: 700px) {
-  .footer-inner {
-    padding: 32px 7%;
-  }
-
-  .footer-logos {
-    flex-wrap: wrap;
-    gap: 30px 38px;
-  }
-
-  .footer-logos img {
-    height: 48px;
-    max-width: 150px;
-  }
-}
-
-
-
-/* REFINED SUBPROJECT COLOUR TREATMENT */
-
-.research-overview .overview-column:nth-child(2) {
-  background: var(--pale-blue);
-  border: none;
-  border-top: 3px solid var(--navy);
-}
-
-.research-overview .overview-column:nth-child(3) {
-  background: var(--paper);
-  border: none;
-  border-top: 3px solid var(--burgundy);
-}
-
-.research-overview .overview-column:nth-child(2) h2,
-.research-overview .overview-column:nth-child(2) h3,
-.research-overview .overview-column:nth-child(2) p,
-.research-overview .overview-column:nth-child(2) a {
-  color: var(--navy);
-}
-
-.research-overview .overview-column:nth-child(3) h2 {
-  color: var(--burgundy);
-}
-
-.research-overview .overview-column:nth-child(3) h3,
-.research-overview .overview-column:nth-child(3) p {
-  color: var(--ink);
-}
-
-.research-overview .overview-column:nth-child(3) a {
-  color: var(--burgundy);
-}
-
-.research-overview .overview-column:nth-child(2) .text-link,
-.research-overview .overview-column:nth-child(3) .text-link {
-  border-bottom: none;
-}
-
-
-/* INTERNAL CONTENT PAGES */
+/* =========================================================
+   7. INTERNAL CONTENT PAGES
+   ========================================================= */
 
 .page-hero {
-  max-width: 1120px;
+  max-width: var(--content-width);
   margin: 0 auto;
   padding: 64px 40px 32px;
 }
 
 .page-hero .eyebrow {
-  color: var(--burgundy);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   margin-bottom: 16px;
+  color: var(--burgundy);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
 
 .page-hero h1 {
-  color: var(--navy);
   margin: 0 0 12px;
+  color: var(--navy);
+  font-family: var(--font-serif);
 }
 
 .page-intro {
+  max-width: 800px;
   color: var(--ink);
   font-size: 1.15rem;
-  max-width: 800px;
   line-height: 1.6;
 }
 
+.project-reference {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+}
+
 .content-wrap {
-  max-width: 1120px;
+  max-width: var(--content-width);
   margin: 0 auto;
   padding: 12px 40px 80px;
 }
@@ -693,16 +488,18 @@ a {
 }
 
 .prose h2 {
-  color: var(--navy);
   margin-top: 44px;
   margin-bottom: 18px;
+  color: var(--navy);
+  font-family: var(--font-serif);
   font-size: 1.55rem;
 }
 
 .prose h3 {
-  color: var(--navy);
   margin-top: 30px;
   margin-bottom: 12px;
+  color: var(--navy);
+  font-family: var(--font-serif);
   font-size: 1.15rem;
 }
 
@@ -720,53 +517,41 @@ a {
   margin-bottom: 8px;
 }
 
-@media (max-width: 700px) {
-  .page-hero {
-    padding: 42px 22px 24px;
-  }
 
-  .content-wrap {
-    padding: 12px 22px 56px;
-  }
-}
+/* =========================================================
+   8. SUBPROJECT PAGE IDENTITIES
+   ========================================================= */
 
+/* GRAMS — slate blue */
 
-/* PROJECT REFERENCE */
-
-.project-reference {
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 0.82rem;
-  letter-spacing: 0.06em;
-  font-weight: 500;
-}
-
-
-/* GRASP SUBPROJECT PAGE IDENTITY */
-
-/* GRAMS — Navy */
 .project-grams .page-hero {
-  border-bottom: 2px solid var(--navy);
+  border-bottom: 2px solid var(--grams-blue);
 }
 
-.project-grams .eyebrow,
+.project-grams .page-hero .eyebrow,
+.project-grams .page-hero h1,
 .project-grams .prose h2,
 .project-grams .prose h3 {
-  color: var(--navy);
+  color: var(--grams-blue);
 }
 
-/* GRADS — Burgundy */
+
+/* GRADS — burgundy */
+
 .project-grads .page-hero {
   border-bottom: 2px solid var(--burgundy);
 }
 
-.project-grads .eyebrow,
+.project-grads .page-hero .eyebrow,
+.project-grads .page-hero h1,
 .project-grads .prose h2,
 .project-grads .prose h3 {
   color: var(--burgundy);
 }
 
-/* Shared layout */
+
+/* Shared subproject layout */
+
 .project-page .page-hero {
   padding-bottom: 30px;
 }
@@ -790,11 +575,196 @@ a {
   margin-bottom: 14px;
 }
 
+.project-page .prose ul {
+  padding-left: 0;
+  list-style: none;
+}
+
 .project-page .prose ul li {
   margin-bottom: 9px;
 }
 
-.project-page .prose ul {
-  list-style-type: none;
-  padding-left: 0;
+
+/* =========================================================
+   9. INSTITUTIONAL LOGOS FOOTER
+   ========================================================= */
+
+.site-footer {
+  background: var(--white);
+  border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+  display: block;
+  width: 100%;
+  max-width: var(--site-width);
+  margin: 0 auto;
+  padding: 42px 6%;
+}
+
+.footer-logos {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 75px;
+  width: 100%;
+}
+
+.footer-logos img {
+  display: block;
+  flex: 0 1 auto;
+  width: auto;
+  height: 65px;
+  max-width: 210px;
+  object-fit: contain;
+}
+
+
+/* =========================================================
+   10. RESPONSIVE LAYOUT
+   ========================================================= */
+
+@media (max-width: 1050px) {
+
+  .header-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .main-nav {
+    justify-content: flex-start;
+  }
+
+  .overview-column {
+    padding-right: 22px;
+    padding-left: 22px;
+  }
+
+  .research-overview .overview-column:nth-child(2),
+  .research-overview .overview-column:nth-child(3) {
+    padding: 22px;
+  }
+
+  .quick-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+@media (max-width: 700px) {
+
+  /* Header */
+
+  .header-inner {
+    padding: 20px 6%;
+  }
+
+  .brand {
+    gap: 14px;
+  }
+
+  .brand-mark {
+    font-size: 32px;
+  }
+
+  .brand-divider {
+    height: 40px;
+  }
+
+  .brand-name {
+    font-size: 12px;
+  }
+
+  .main-nav {
+    gap: 12px 18px;
+  }
+
+  .main-nav a {
+    font-size: 11px;
+  }
+
+
+  /* Homepage hero */
+
+  .hero {
+    min-height: 390px;
+  }
+
+  .hero-content {
+    padding: 40px 7%;
+  }
+
+  .hero-background::after {
+    background: rgba(247, 248, 248, .82);
+  }
+
+
+  /* Research overview */
+
+  .research-overview {
+    padding: 42px 7%;
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .overview-column,
+  .overview-column:first-child,
+  .overview-column:last-child {
+    padding: 0 0 28px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .research-overview .overview-column:nth-child(2),
+  .research-overview .overview-column:nth-child(3) {
+    padding: 22px;
+    border-bottom: 0;
+  }
+
+  .overview-column:last-child {
+    border-bottom: 0;
+  }
+
+
+  /* Quick links */
+
+  .quick-links {
+    padding: 25px 6%;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .quick-card {
+    padding: 17px;
+  }
+
+
+  /* Internal pages */
+
+  .page-hero {
+    padding: 42px 22px 24px;
+  }
+
+  .content-wrap {
+    padding: 12px 22px 56px;
+  }
+
+
+  /* Footer */
+
+  .footer-inner {
+    padding: 32px 7%;
+  }
+
+  .footer-logos {
+    flex-wrap: wrap;
+    gap: 30px 38px;
+  }
+
+  .footer-logos img {
+    height: 48px;
+    max-width: 150px;
+  }
+
 }
