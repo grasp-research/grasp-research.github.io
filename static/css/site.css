@@ -609,3 +609,101 @@ a {
     max-width: 150px;
   }
 }
+
+
+/* =========================================
+   GRASP HOME — COLOUR IDENTITY
+   ========================================= */
+
+/* GRAMS — UPF: navy */
+.research-overview .overview-column:nth-child(2) {
+  background: var(--navy);
+  border: none;
+  padding: 28px 30px;
+  color: #ffffff;
+}
+
+.research-overview .overview-column:nth-child(2) h2,
+.research-overview .overview-column:nth-child(2) h3,
+.research-overview .overview-column:nth-child(2) p,
+.research-overview .overview-column:nth-child(2) a {
+  color: #ffffff;
+}
+
+.research-overview .overview-column:nth-child(2) .text-link {
+  display: inline-block;
+  margin-top: 12px;
+  border-bottom: 1px solid rgba(255,255,255,.65);
+  padding-bottom: 3px;
+}
+
+/* GRADS — UB: burgundy */
+.research-overview .overview-column:nth-child(3) {
+  background: var(--burgundy);
+  border: none;
+  padding: 28px 30px;
+  color: #ffffff;
+}
+
+.research-overview .overview-column:nth-child(3) h2,
+.research-overview .overview-column:nth-child(3) h3,
+.research-overview .overview-column:nth-child(3) p,
+.research-overview .overview-column:nth-child(3) a {
+  color: #ffffff;
+}
+
+.research-overview .overview-column:nth-child(3) .text-link {
+  display: inline-block;
+  margin-top: 12px;
+  border-bottom: 1px solid rgba(255,255,255,.65);
+  padding-bottom: 3px;
+}
+
+/* ABOUT — shared GRASP identity */
+.research-overview .overview-column:first-child {
+  background: var(--paper);
+  border: none;
+  padding: 28px 30px;
+}
+
+/* QUICK LINKS — pale blue section */
+.quick-links {
+  background: var(--pale-blue);
+  padding: 48px 6%;
+  gap: 20px;
+}
+
+.quick-card {
+  background: #ffffff;
+  border: 1px solid #dfe5eb;
+  border-top: 3px solid var(--navy);
+  padding: 25px 26px;
+  min-height: 155px;
+}
+
+.quick-card:nth-child(2),
+.quick-card:nth-child(4) {
+  border-top-color: var(--burgundy);
+}
+
+.quick-card:hover {
+  background: #ffffff;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(38,63,97,.09);
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .research-overview .overview-column,
+  .research-overview .overview-column:first-child,
+  .research-overview .overview-column:nth-child(2),
+  .research-overview .overview-column:nth-child(3) {
+    padding: 25px;
+    border: none;
+  }
+
+  .quick-links {
+    padding: 30px 6%;
+    gap: 12px;
+  }
+}
