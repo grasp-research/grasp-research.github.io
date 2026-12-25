@@ -11,20 +11,7 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="funding-banner">
-    <div class="funding-inner">
-      <img
-        src="{{ "images/MICIU+Cofinanciado+AEI.jpg" | relURL }}"
-        alt="MICIU, co-funded by the European Union, and AEI"
-      >
-      <p>
-        Proyectos PID2025-170133NB-C21 y PID2025-170133NB-C22
-        financiados por MICIU/AEI/10.13039/501100011033 y por FEDER, UE.
-      </p>
-    </div>
-  </div>
-
-  <header class="site-header">
+   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="{{ "/" | relURL }}" aria-label="GRASP home">
         <span class="brand-mark">GRASP</span>
@@ -47,14 +34,29 @@
     {{ block "main" . }}{{ end }}
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-logos">
-        <img src="{{ "images/UPF_logo.png" | relURL }}" alt="Universitat Pompeu Fabra">
-        <img src="{{ "images/UB_logo.png" | relURL }}" alt="Universitat de Barcelona">
-      </div>
+  
+<footer class="site-footer">
+  <div class="footer-inner">
+
+    <div class="footer-funding">
+      <img
+        src="{{ "images/MICIU+Cofinanciado+AEI.jpg" | relURL }}"
+        alt="MICIU, co-funded by the European Union, and AEI"
+      >
+      <p>
+        Proyectos PID2025-170133NB-C21 y PID2025-170133NB-C22
+        financiados por MICIU/AEI/10.13039/501100011033 y por FEDER, UE.
+      </p>
     </div>
-  </footer>
+
+    <div class="footer-logos">
+      <img src="{{ "images/UPF_logo.png" | relURL }}" alt="Universitat Pompeu Fabra">
+      <img src="{{ "images/UB_logo.png" | relURL }}" alt="Universitat de Barcelona">
+    </div>
+
+  </div>
+</footer>
+
 
 </body>
 </html>
