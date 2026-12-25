@@ -27,3 +27,15 @@ By combining backward-looking and forward-looking perspectives on at-issueness, 
 
 - Melania S. Masià — Universitat de les Illes Balears (UIB)
 - Predoctoral researcher — Universitat de Barcelona (UB), position to be filled
+  
+## Contact
+
+Elena Castroviejo 
+Department of Catalan Philology and General Linguistics  
+Universitat de Barcelona (UB)
+
+Email: [elena.castroviejo@ub.edu](mailto:elena.castroviejo@ub.edu)
+
+Facultat de Filologia i Comunicació
+Gran Via de les Corts Catalanes, 585  
+08007 Barcelona
