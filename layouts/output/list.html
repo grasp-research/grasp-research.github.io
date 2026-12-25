@@ -1,1 +1,58 @@
 
+
+{{ define "main" }}
+<div class="project-page project-output">
+  <section class="page-hero">
+    <p class="eyebrow">GRASP · Output</p>
+    <h1>Output</h1>
+  </section>
+
+  <article class="prose content-wrap">
+    <h2>Publications</h2>
+
+    {{ $publications := where site.RegularPages "Section" "publications" }}
+    {{ $publications = where $publications "Draft" false }}
+    {{ $publications = sort $publications "Params.year" "desc" }}
+
+    {{ if $publications }}
+      <ul>
+        {{ range $publications }}
+          <li>
+            <strong>{{ .Title }}</strong>
+            {{ with .Params.authors }} — {{ . }}{{ end }}
+            {{ with .Params.year }} ({{ . }}){{ end }}
+            {{ with .Params.venue }}. {{ . }}{{ end }}
+            {{ with .Params.doi }}. <a href="https://doi.org/{{ . }}">DOI</a>{{ end }}
+            {{ if and (not .Params.doi) .Params.url }}. <a href="{{ .Params.url }}">Link</a>{{ end }}
+          </li>
+        {{ end }}
+      </ul>
+    {{ else }}
+      <p>Publications will be listed here as they become available.</p>
+    {{ end }}
+
+    <h2>Presentations</h2>
+
+    {{ $presentations := where site.RegularPages "Section" "presentations" }}
+    {{ $presentations = where $presentations "Draft" false }}
+    {{ $presentations = sort $presentations "Date" "desc" }}
+
+    {{ if $presentations }}
+      <ul>
+        {{ range $presentations }}
+          <li>
+            <strong>{{ .Title }}</strong>
+            {{ with .Params.authors }} — {{ . }}{{ end }}
+            {{ with .Params.event }}. {{ . }}{{ end }}
+            {{ with .Date }} ({{ .Format "2006" }}){{ end }}
+            {{ with .Params.location }}. {{ . }}{{ end }}
+            {{ with .Params.slides }}. <a href="{{ . }}">Slides</a>{{ end }}
+          </li>
+        {{ end }}
+      </ul>
+    {{ else }}
+      <p>Presentations will be listed here as they become available.</p>
+    {{ end }}
+  </article>
+</div>
+{{ end }}
