@@ -42,6 +42,10 @@ content:
       - { name: title, type: string, required: true }
       - { name: authors, type: string }
       - { name: year, type: number }
+      - name: project
+        type: select
+        options:
+          values: [GRAMS, GRADS, Joint GRASP]
       - { name: venue, type: string }
       - { name: doi, type: string }
       - { name: url, type: string }
