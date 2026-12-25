@@ -9,17 +9,21 @@ content:
     path: content/news
     filename: "{year}-{month}-{day}-{primary}.md"
     view:
-      fields: [title, date, category]
+      fields: [title, date, project]
       default:
         sort: date
         order: desc
     fields:
       - { name: title, type: string, required: true }
       - { name: date, type: date, required: true }
-      - name: category
+      - name: project
         type: select
         options:
-          values: [News, Conference, Talk, Workshop, Announcement]
+          values: [GRAMS, GRADS, Joint GRASP]
+      - { name: related_output, type: string }
+      - { name: link, type: string }
+      - { name: submitted_by, type: string }
+      - { name: contact_email, type: string }
       - { name: summary, type: text }
       - { name: image, type: image }
       - { name: draft, type: boolean, default: true }
@@ -72,7 +76,7 @@ content:
       - name: project
         type: select
         options:
-          values: [GRAMS, GRADS, Joint]
+          values: [GRAMS, GRADS, Joint GRASP]
       - { name: location, type: string }
       - { name: slides, type: string }
       - { name: abstract, type: text }
