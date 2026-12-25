@@ -717,8 +717,11 @@ a {
 
   /* Header */
 
-  .header-inner {
+    .header-inner {
     padding: 20px 6%;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
   }
 
   .brand {
@@ -738,14 +741,18 @@ a {
   }
 
   .main-nav {
-    gap: 12px 18px;
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    justify-content: center;
+    gap: 12px 22px;
+    width: 100%;
   }
 
   .main-nav a {
     font-size: 11px;
+    white-space: nowrap;
+    text-align: center;
   }
-
-
   /* Homepage hero */
 
   .hero {
