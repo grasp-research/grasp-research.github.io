@@ -379,13 +379,17 @@ a {
    6. HOMEPAGE QUICK LINKS
    ========================================================= */
 
+
 .quick-links {
   padding: 35px 6%;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
   background: var(--pale-blue);
 }
+
 
 .quick-card {
   min-height: 145px;
