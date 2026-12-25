@@ -75,38 +75,31 @@ a {
    2B. FUNDING ACKNOWLEDGEMENT
    ========================================================= */
 
-.funding-banner {
-  background: var(--paper);
-  border-bottom: 1px solid var(--line);
-}
-
-.funding-inner {
-  max-width: var(--site-width);
-  margin: 0 auto;
-  padding: 14px 5%;
+.footer-funding {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 28px;
+  gap: 22px;
+  padding: 0 0 28px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line);
 }
 
-.funding-inner img {
+.footer-funding img {
   display: block;
   width: auto;
-  height: 66px;
-  max-width: 260px;
+  height: 48px;
+  max-width: 210px;
   object-fit: contain;
 }
 
-.funding-inner p {
-  max-width: 720px;
+.footer-funding p {
+  max-width: 650px;
   margin: 0;
-  color: var(--ink);
-  font-size: 12px;
+  color: var(--muted);
+  font-size: 11px;
   line-height: 1.6;
-  text-align: left;
 }
-
 
 
 /* =========================================================
@@ -703,23 +696,24 @@ a {
    
   /* Funding acknowledgement */
 
-  .funding-inner {
+  
+  .footer-funding {
     flex-direction: column;
-    gap: 8px;
-    padding: 14px 7%;
+    gap: 10px;
+    padding-bottom: 22px;
+    margin-bottom: 22px;
     text-align: center;
   }
 
-  .funding-inner img {
-    height: 54px;
-    max-width: 220px;
+  .footer-funding img {
+    height: 42px;
+    max-width: 190px;
   }
 
-  .funding-inner p {
+  .footer-funding p {
     font-size: 10px;
     text-align: center;
   }
-
 
   /* Header */
 
