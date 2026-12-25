@@ -24,8 +24,6 @@ params:
       url: "/joint-activities/"
     - name: "News"
       url: "/news/"
-    - name: "Contact"
-      url: "/contact/"
 markup:
   goldmark:
     renderer:
