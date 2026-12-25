@@ -6,10 +6,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ .Site.Params.description }}">
   <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | GRASP{{ end }}</title>
-  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}?v=13">
+  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}?v=14">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="funding-banner">
+    <div class="funding-inner">
+      <img
+        src="{{ "images/MICIU+Cofinanciado+AEI.jpg" | relURL }}"
+        alt="MICIU, co-funded by the European Union, and AEI"
+      >
+      <p>
+        Proyectos PID2025-170133NB-C21 y PID2025-170133NB-C22
+        financiados por MICIU/AEI/10.13039/501100011033 y por FEDER, UE.
+      </p>
+    </div>
+  </div>
 
   <header class="site-header">
     <div class="header-inner">
@@ -34,13 +47,11 @@
     {{ block "main" . }}{{ end }}
   </main>
 
-  
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-logos">
         <img src="{{ "images/UPF_logo.png" | relURL }}" alt="Universitat Pompeu Fabra">
         <img src="{{ "images/UB_logo.png" | relURL }}" alt="Universitat de Barcelona">
-        <img src="{{ "images/MICIU+AEI.png" | relURL }}" alt="Ministerio de Ciencia, Innovación y Universidades and Agencia Estatal de Investigación">
       </div>
     </div>
   </footer>
