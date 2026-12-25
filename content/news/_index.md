@@ -1,4 +1,4 @@
 ---
 title: "News"
 ---
-Updates from the GRASP teams, including conference participation, talks, publications and project events.
+News and updates from the GRASP research teams, including project announcements, research activities and upcoming events.
