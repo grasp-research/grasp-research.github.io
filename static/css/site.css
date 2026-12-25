@@ -740,11 +740,11 @@ a {
     font-size: 12px;
   }
 
-  .main-nav {
+   .main-nav {
     display: grid;
-    grid-template-columns: repeat(3, max-content);
-    justify-content: center;
-    gap: 12px 22px;
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: stretch;
+    gap: 12px 8px;
     width: 100%;
   }
 
@@ -753,7 +753,8 @@ a {
     white-space: nowrap;
     text-align: center;
   }
-  /* Homepage hero */
+   
+   /* Homepage hero */
 
   .hero {
     min-height: 390px;
