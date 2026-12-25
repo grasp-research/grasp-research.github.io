@@ -33,3 +33,14 @@ The project has two main objectives:
 - Olivier Bonami — Université Paris Cité
 - Denis Paperno — Universiteit Utrecht 
 - Katrin Erk — University of Massachusetts Amherst
+
+## Contact
+
+**Louise McNally**  
+Department of Translation and Language Sciences  
+Universitat Pompeu Fabra (UPF)
+
+Email: [louise.mcnally@upf.edu](mailto:louise.mcnally@upf.edu)
+
+Carrer de Roc Boronat, 138  
+08018 Barcelona
