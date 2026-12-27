@@ -7,7 +7,7 @@ event: >-
   Rappaport Hovav
 project: GRAMS
 presentation_type: Invited talk
-location: Hebrew U. Jerusalem (Jerusalem, IL)
+location: Hebrew U. Jerusalem; Jerusalem, IL
 scope: National (another country)
 draft: true
 ---
