@@ -101,11 +101,14 @@
             {{ end }}
           </p>
 
-          {{ with .Params.project }}
-            <p class="output-meta">
+          <p class="output-meta">
+            {{ with .Params.project }}
               <span class="output-project">{{ . }}</span>
-            </p>
-          {{ end }}
+            {{ end }}
+            {{ with .Params.publication_type }}
+              <span class="output-category">{{ . }}</span>
+            {{ end }}
+          </p>
 
           {{ with .Params.abstract }}
             <p class="output-abstract">{{ . | markdownify }}</p>
@@ -144,11 +147,14 @@
             {{ end }}
           </p>
 
-          {{ with .Params.project }}
-            <p class="output-meta">
+          <p class="output-meta">
+            {{ with .Params.project }}
               <span class="output-project">{{ . }}</span>
-            </p>
-          {{ end }}
+            {{ end }}
+            {{ with .Params.presentation_type }}
+              <span class="output-category">{{ . }}</span>
+            {{ end }}
+          </p>
 
           {{ with .Params.abstract }}
             <p class="output-abstract">{{ . | markdownify }}</p>
