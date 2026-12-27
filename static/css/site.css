@@ -169,7 +169,7 @@ a {
 
 .main-nav a {
   color: var(--navy);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   transition: color .2s ease;
 }
