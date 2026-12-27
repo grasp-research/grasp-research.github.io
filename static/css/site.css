@@ -1025,3 +1025,24 @@ a {
   padding: 5px 10px;
   font-size: 0.8rem;
 }
+
+
+/* Reduce inner spacing in Output filters */
+.project-output .output-filters {
+  padding: 7px 14px;
+}
+
+.project-output .output-filters h2 {
+  margin-top: 0;
+  margin-bottom: 5px;
+}
+
+.project-output .filter-grid {
+  margin-top: 5px;
+  row-gap: 6px;
+}
+
+.project-output #clear-filters {
+  margin-top: 6px;
+}
+
