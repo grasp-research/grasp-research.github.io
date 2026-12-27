@@ -21,5 +21,5 @@ abstract: >-
   assumes an ER-inspired representation of proper names better accounts for the
   variable felicity of anaphora to the referent of the proper name embedded in
   the adjective (so-called outbound anaphora, Postal 1969).
-draft: true
+draft: false
 ---
