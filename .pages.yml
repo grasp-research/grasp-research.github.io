@@ -98,6 +98,15 @@ content:
         type: select
         options:
           values: [GRAMS, GRADS, Joint GRASP]
+      - name: presentation_type
+        label: Presentation type
+        type: select
+        options:
+          values:
+            - Invited talk
+            - Conference/workshop presentation
+            - Poster
+            - Other
       - { name: location, type: string }
       - name: scope
         label: Geographical scope
