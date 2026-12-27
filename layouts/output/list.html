@@ -1,58 +1,203 @@
 
-
 {{ define "main" }}
 <div class="project-page project-output">
   <section class="page-hero">
     <p class="eyebrow">GRASP · Output</p>
     <h1>Output</h1>
+    <p class="page-intro">Browse publications and presentations from the GRASP research teams.</p>
   </section>
 
   <article class="prose content-wrap">
-    <h2>Publications</h2>
 
-    {{ $publications := where site.RegularPages "Section" "publications" }}
-    {{ $publications = where $publications "Draft" false }}
-    {{ $publications = sort $publications "Params.year" "desc" }}
+    <section class="output-filters">
+      <h2>Search and filter</h2>
 
-    {{ if $publications }}
-      <ul>
-        {{ range $publications }}
-          <li>
-            <strong>{{ .Title }}</strong>
-            {{ with .Params.authors }} — {{ . }}{{ end }}
+      <label for="output-search">Search</label>
+      <input
+        id="output-search"
+        type="search"
+        placeholder="Search by title, author, event or keyword..."
+      >
+
+      <div class="filter-grid">
+        <div>
+          <label for="filter-year">Year</label>
+          <select id="filter-year">
+            <option value="">All years</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filter-project">Subproject</label>
+          <select id="filter-project">
+            <option value="">All subprojects</option>
+            <option value="GRAMS">GRAMS</option>
+            <option value="GRADS">GRADS</option>
+            <option value="Joint GRASP">Joint GRASP</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filter-type">Output type</label>
+          <select id="filter-type">
+            <option value="">All types</option>
+            <option value="publication">Publications</option>
+            <option value="presentation">Presentations</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filter-category">Category</label>
+          <select id="filter-category">
+            <option value="">All categories</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="clear-filters" type="button">Clear filters</button>
+    </section>
+
+    <p id="output-count" aria-live="polite"></p>
+
+    <section id="output-results" class="output-results">
+
+      {{ $publications := where site.RegularPages "Section" "publications" }}
+      {{ $publications = where $publications "Draft" false }}
+      {{ $publications = sort $publications "Params.year" "desc" }}
+
+      {{ range $publications }}
+        <article
+          class="output-item"
+          data-year="{{ .Params.year }}"
+          data-project="{{ .Params.project }}"
+          data-type="publication"
+          data-category="{{ .Params.publication_type }}"
+          data-search="{{ .Title }} {{ .Params.authors }} {{ .Params.venue }} {{ .Params.abstract }}"
+        >
+          <h3>{{ .Title }}</h3>
+          <p>
+            {{ with .Params.authors }}{{ . }}{{ end }}
             {{ with .Params.year }} ({{ . }}){{ end }}
             {{ with .Params.venue }}. {{ . }}{{ end }}
-            {{ with .Params.doi }}. <a href="https://doi.org/{{ . }}">DOI</a>{{ end }}
-            {{ if and (not .Params.doi) .Params.url }}. <a href="{{ .Params.url }}">Link</a>{{ end }}
-          </li>
-        {{ end }}
-      </ul>
-    {{ else }}
-      <p>Publications will be listed here as they become available.</p>
-    {{ end }}
+          </p>
+          <p class="output-meta">
+            {{ with .Params.project }}<span class="output-project">{{ . }}</span>{{ end }}
+            {{ with .Params.publication_type }}<span class="output-category">{{ . }}</span>{{ end }}
+          </p>
+          <p>
+            {{ with .Params.doi }}
+              <a href="https://doi.org/{{ . }}">DOI</a>
+            {{ else }}
+              {{ with .Params.url }}<a href="{{ . }}">Link</a>{{ end }}
+            {{ end }}
+          </p>
+        </article>
+      {{ end }}
 
-    <h2>Presentations</h2>
+      {{ $presentations := where site.RegularPages "Section" "presentations" }}
+      {{ $presentations = where $presentations "Draft" false }}
+      {{ $presentations = sort $presentations "Date" "desc" }}
 
-    {{ $presentations := where site.RegularPages "Section" "presentations" }}
-    {{ $presentations = where $presentations "Draft" false }}
-    {{ $presentations = sort $presentations "Date" "desc" }}
-
-    {{ if $presentations }}
-      <ul>
-        {{ range $presentations }}
-          <li>
-            <strong>{{ .Title }}</strong>
-            {{ with .Params.authors }} — {{ . }}{{ end }}
-            {{ with .Params.event }}. {{ . }}{{ end }}
+      {{ range $presentations }}
+        <article
+          class="output-item"
+          data-year="{{ .Date.Format "2006" }}"
+          data-project="{{ .Params.project }}"
+          data-type="presentation"
+          data-category="{{ .Params.presentation_type }}"
+          data-search="{{ .Title }} {{ .Params.authors }} {{ .Params.event }} {{ .Params.location }} {{ .Params.abstract }}"
+        >
+          <h3>{{ .Title }}</h3>
+          <p>
+            {{ with .Params.authors }}{{ . }}. {{ end }}
+            {{ with .Params.event }}{{ . }}{{ end }}
             {{ with .Date }} ({{ .Format "2006" }}){{ end }}
             {{ with .Params.location }}. {{ . }}{{ end }}
-            {{ with .Params.slides }}. <a href="{{ . }}">Slides</a>{{ end }}
-          </li>
-        {{ end }}
-      </ul>
-    {{ else }}
-      <p>Presentations will be listed here as they become available.</p>
+          </p>
+          <p class="output-meta">
+            {{ with .Params.project }}<span class="output-project">{{ . }}</span>{{ end }}
+            {{ with .Params.presentation_type }}<span class="output-category">{{ . }}</span>{{ end }}
+          </p>
+          {{ with .Params.slides }}
+            <p><a href="{{ . }}">Slides</a></p>
+          {{ end }}
+        </article>
+      {{ end }}
+
+    </section>
+
+    <p id="no-results" hidden>No outputs match your search. Try changing or clearing the filters.</p>
+
+    {{ if not (or $publications $presentations) }}
+      <p>Research outputs will be listed here as they become available.</p>
     {{ end }}
+
   </article>
 </div>
+
+<script>
+(function () {
+  const items = Array.from(document.querySelectorAll(".output-item"));
+  const search = document.getElementById("output-search");
+  const year = document.getElementById("filter-year");
+  const project = document.getElementById("filter-project");
+  const type = document.getElementById("filter-type");
+  const category = document.getElementById("filter-category");
+  const clear = document.getElementById("clear-filters");
+  const count = document.getElementById("output-count");
+  const noResults = document.getElementById("no-results");
+
+  const years = [...new Set(items.map(item => item.dataset.year).filter(Boolean))].sort().reverse();
+  years.forEach(value => {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = value;
+    year.appendChild(option);
+  });
+
+  const categories = [...new Set(items.map(item => item.dataset.category).filter(Boolean))].sort();
+  categories.forEach(value => {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = value;
+    category.appendChild(option);
+  });
+
+  function filterItems() {
+    const query = search.value.trim().toLowerCase();
+    let visible = 0;
+
+    items.forEach(item => {
+      const matches =
+        (!query || item.dataset.search.toLowerCase().includes(query)) &&
+        (!year.value || item.dataset.year === year.value) &&
+        (!project.value || item.dataset.project === project.value) &&
+        (!type.value || item.dataset.type === type.value) &&
+        (!category.value || item.dataset.category === category.value);
+
+      item.hidden = !matches;
+      if (matches) visible++;
+    });
+
+    count.textContent = visible + (visible === 1 ? " result" : " results");
+    noResults.hidden = visible !== 0;
+  }
+
+  [search, year, project, type, category].forEach(control => {
+    control.addEventListener("input", filterItems);
+    control.addEventListener("change", filterItems);
+  });
+
+  clear.addEventListener("click", () => {
+    search.value = "";
+    year.value = "";
+    project.value = "";
+    type.value = "";
+    category.value = "";
+    filterItems();
+  });
+
+  filterItems();
+})();
+</script>
 {{ end }}
