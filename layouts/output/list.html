@@ -132,10 +132,7 @@
           <p class="citation">
             {{ with .Params.authors }}{{ . }}{{ end }}
             {{ with .Date }} ({{ .Format "2006, January 2" }}). {{ end }}
-            {{ .Title }}
-            {{ with .Params.presentation_type }}
-              [{{ . }}]
-            {{ end }}.
+            {{ .Title }}.
             {{ with .Params.event }}
               {{ . }}
             {{ end }}
