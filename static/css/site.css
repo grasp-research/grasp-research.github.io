@@ -837,3 +837,123 @@ a {
   }
 
 }
+
+
+/* Output page layout */
+
+.project-output .page-hero {
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+}
+
+.project-output .output-filters {
+  background: #F0F3F6;
+  border: 1px solid #E1E6EC;
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin: 0 0 24px;
+}
+
+.project-output .output-filters h2 {
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+}
+
+.project-output .output-filters label {
+  display: block;
+  margin: 0 0 5px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.project-output .output-filters input,
+.project-output .output-filters select {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #D3D9E0;
+  border-radius: 5px;
+  background: #FFFFFF;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.project-output .filter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  margin-top: 14px;
+}
+
+.project-output #clear-filters {
+  margin-top: 14px;
+  padding: 7px 13px;
+  border: 1px solid #263F61;
+  border-radius: 5px;
+  background: transparent;
+  color: #263F61;
+  cursor: pointer;
+}
+
+.project-output #output-count {
+  margin: 0 0 12px;
+  color: #687586;
+  font-size: 0.85rem;
+}
+
+.project-output .output-item {
+  padding: 18px 0;
+  margin: 0;
+  border-bottom: 1px solid #E1E4E8;
+}
+
+.project-output .output-item h3 {
+  margin: 0 0 7px;
+  color: #263F61;
+  font-size: 1.08rem;
+  line-height: 1.4;
+}
+
+.project-output .output-item p {
+  margin: 5px 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.project-output .output-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 9px !important;
+}
+
+.project-output .output-project,
+.project-output .output-category {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.project-output .output-project {
+  background: #E5EBF2;
+  color: #263F61;
+}
+
+.project-output .output-category {
+  background: #F1E9EA;
+  color: #873D4D;
+}
+
+@media (max-width: 700px) {
+  .project-output .output-filters {
+    padding: 16px;
+  }
+
+  .project-output .filter-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+}
+
