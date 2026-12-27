@@ -26,6 +26,7 @@ content:
       - { name: contact_email, type: string }
       - { name: summary, type: text }
       - { name: image, type: image }
+      - { name: image_credit, label: Image credit, type: string }
       - { name: draft, type: boolean, default: true }
       - name: body
         type: rich-text
