@@ -991,36 +991,37 @@ a {
 }
 
 
-/* Compact desktop header and navigation */
-@media (min-width: 1051px) {
-  .header-inner {
-    gap: 16px;
-    padding-left: 3%;
-    padding-right: 3%;
-  }
 
-  .brand {
-    gap: 12px;
-  }
-
-  .brand-mark {
-    font-size: 32px;
-    padding: 4px 10px 5px;
-  }
-
-  .brand-name {
-    font-size: 12px;
-  }
-
-  .main-nav {
-    gap: 10px;
-    flex-wrap: nowrap;
-  }
-
-  .main-nav a {
-    font-size: 10px;
-    white-space: nowrap;
-  }
+/* Compact Output filters */
+.project-output .output-filters {
+  padding: 12px 18px;
+  margin-bottom: 14px;
 }
 
+.project-output .output-filters h2 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
 
+.project-output .output-filters label {
+  font-size: 0.78rem;
+  margin-bottom: 3px;
+}
+
+.project-output .output-filters input,
+.project-output .output-filters select {
+  min-height: 32px;
+  padding: 5px 8px;
+  font-size: 0.82rem;
+}
+
+.project-output .filter-grid {
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.project-output #clear-filters {
+  margin-top: 9px;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
