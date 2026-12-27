@@ -6,5 +6,21 @@
   {{ with .Params.subtitle }}<p class="page-intro">{{ . }}</p>{{ end }}
   {{ with .Params.reference }}<p class="project-reference">{{ . }}</p>{{ end }}
 </section>
-<article class="prose content-wrap">{{ .Content }}</article>
+
+<article class="prose content-wrap">
+
+  {{ if eq .Section "news" }}
+    {{ with .Params.image }}
+      <figure class="news-image">
+        <img src="{{ . | relURL }}" alt="{{ $.Title }}">
+        {{ with $.Params.image_credit }}
+          <figcaption>{{ . }}</figcaption>
+        {{ end }}
+      </figure>
+    {{ end }}
+  {{ end }}
+
+  {{ .Content }}
+
+</article>
 {{ end }}
