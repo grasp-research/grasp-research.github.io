@@ -64,7 +64,7 @@ content:
     path: content/presentations
     filename: "{primary}.md"
     view:
-      fields: [title, date, event, project]
+      fields: [title, date, event, project, scope]
       default:
         sort: date
         order: desc
@@ -78,6 +78,15 @@ content:
         options:
           values: [GRAMS, GRADS, Joint GRASP]
       - { name: location, type: string }
+      - name: scope
+        label: Geographical scope
+        type: select
+        options:
+          values:
+            - International
+            - National (Spain)
+            - National (another country)
+            - Regional/local
       - { name: slides, type: string }
       - { name: abstract, type: text }
       - { name: draft, type: boolean, default: true }
