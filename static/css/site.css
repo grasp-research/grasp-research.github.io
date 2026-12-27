@@ -990,7 +990,37 @@ a {
   margin-bottom: 18px;
 }
 
-.site-header {
-  background: red !important;
+
+/* Compact desktop header and navigation */
+@media (min-width: 1051px) {
+  .header-inner {
+    gap: 16px;
+    padding-left: 3%;
+    padding-right: 3%;
+  }
+
+  .brand {
+    gap: 12px;
+  }
+
+  .brand-mark {
+    font-size: 32px;
+    padding: 4px 10px 5px;
+  }
+
+  .brand-name {
+    font-size: 12px;
+  }
+
+  .main-nav {
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+
+  .main-nav a {
+    font-size: 10px;
+    white-space: nowrap;
+  }
 }
+
 
