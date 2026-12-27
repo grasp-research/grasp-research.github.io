@@ -32,7 +32,7 @@ content:
         options:
           preserve: [hugo-shortcodes]
 
-   - name: publications
+  - name: publications
     label: Publications
     type: collection
     path: content/publications
