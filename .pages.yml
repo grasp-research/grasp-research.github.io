@@ -32,7 +32,7 @@ content:
         options:
           preserve: [hugo-shortcodes]
 
-  - name: publications
+   - name: publications
     label: Publications
     type: collection
     path: content/publications
@@ -50,7 +50,7 @@ content:
         type: select
         options:
           values: [GRAMS, GRADS, Joint GRASP]
-                - name: publication_type
+      - name: publication_type
         label: Publication type
         type: select
         options:
