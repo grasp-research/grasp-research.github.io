@@ -957,3 +957,30 @@ a {
   }
 }
 
+
+/* Output page spacing */
+
+.project-output .page-hero {
+  padding-top: 36px;
+  padding-bottom: 8px;
+}
+
+.project-output .page-hero .eyebrow {
+  margin-bottom: 8px;
+}
+
+.project-output .content-wrap {
+  padding-top: 4px;
+  padding-bottom: 50px;
+}
+
+.project-output .prose h2 {
+  margin-top: 20px;
+  margin-bottom: 12px;
+}
+
+.project-output .output-filters {
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
