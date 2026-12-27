@@ -50,7 +50,28 @@ content:
         type: select
         options:
           values: [GRAMS, GRADS, Joint GRASP]
+                - name: publication_type
+        label: Publication type
+        type: select
+        options:
+          values:
+            - Journal article
+            - Book chapter
+            - Book
+            - Conference proceedings
+            - Other
       - { name: venue, type: string }
+      - { name: volume, type: string }
+      - { name: issue, type: string }
+      - { name: pages, type: string }
+      - name: publication_status
+        label: Publication status
+        type: select
+        options:
+          values:
+            - Published
+            - Accepted
+            - In press
       - { name: doi, type: string }
       - { name: url, type: string }
       - { name: abstract, type: text }
