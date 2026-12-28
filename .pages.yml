@@ -106,6 +106,7 @@ content:
           values:
             - Invited talk
             - Conference/workshop presentation
+            - Seminar talk
             - Poster
             - Other
       - { name: location, type: string }
